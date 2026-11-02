@@ -28,3 +28,8 @@ Thumbs.db
 
 # Built hex kept for flash convenience; ignore if too large later:
 # **/MDK-ARM/**/*.hex
+
+# Keil rebuild logs
+source_code/MDK-ARM/rebuild_*.txt
+source_code/MDK-ARM/*.uvguix.*
+
