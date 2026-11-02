@@ -1,7 +1,8 @@
-# Keil / MDK
+﻿# Keil / MDK
 **/MDK-ARM/**/Objects/
 **/MDK-ARM/**/Listings/
 **/MDK-ARM/**/*.uvguix.*
+**/MDK-ARM/**/*.uvoptx
 **/MDK-ARM/**/*.uvoptx.bak
 **/MDK-ARM/**/*.dep
 **/MDK-ARM/**/*.lnp
@@ -15,11 +16,15 @@
 **/MDK-ARM/**/*.lst
 **/MDK-ARM/**/*.iex
 **/MDK-ARM/**/*.sct.bak
+**/MDK-ARM/**/*.uvprojx.bak*
+**/MDK-ARM/**/rebuild_*.log
+
+# Editor / OS junk
 *.bak
 *.tmp
 *.log
 .DS_Store
 Thumbs.db
-# keep hex optionally — track built hex for flash convenience
-# uncomment next line to ignore hex:
+
+# Built hex kept for flash convenience; ignore if too large later:
 # **/MDK-ARM/**/*.hex
