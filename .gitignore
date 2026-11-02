@@ -1,0 +1,25 @@
+# Keil / MDK
+**/MDK-ARM/**/Objects/
+**/MDK-ARM/**/Listings/
+**/MDK-ARM/**/*.uvguix.*
+**/MDK-ARM/**/*.uvoptx.bak
+**/MDK-ARM/**/*.dep
+**/MDK-ARM/**/*.lnp
+**/MDK-ARM/**/*.build_log.htm
+**/MDK-ARM/**/*.htm
+**/MDK-ARM/**/*.map
+**/MDK-ARM/**/*.axf
+**/MDK-ARM/**/*.crf
+**/MDK-ARM/**/*.d
+**/MDK-ARM/**/*.o
+**/MDK-ARM/**/*.lst
+**/MDK-ARM/**/*.iex
+**/MDK-ARM/**/*.sct.bak
+*.bak
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+# keep hex optionally — track built hex for flash convenience
+# uncomment next line to ignore hex:
+# **/MDK-ARM/**/*.hex
