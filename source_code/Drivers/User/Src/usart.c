@@ -2,35 +2,36 @@
 	************************************************************************************************
 	*	@version V1.0
 	*  @date    2023-3-14
-	*	@author  ·´¿Í¿Æ¼¼
-	*	@brief   usartÏà¹Øº¯Êı
+	*	@author  åå®¢ç§‘æŠ€
+	*	@brief   usartç›¸å…³å‡½æ•°
    ************************************************************************************************
    *  @description
 	*
-	*	ÊµÑéÆ½Ì¨£º·´¿ÍSTM32F407ºËĞÄ°å 
-	*	ÌÔ±¦µØÖ·£ºhttps://shop212360197.taobao.com
-	*	QQ½»Á÷Èº£º536665479
+	*	å®éªŒå¹³å°ï¼šåå®¢STM32F407æ ¸å¿ƒæ¿ 
+	*	æ·˜å®åœ°å€ï¼šhttps://shop212360197.taobao.com
+	*	QQäº¤æµç¾¤ï¼š536665479
 	*
->>>>> ÎÄ¼şËµÃ÷£º
+>>>>> æ–‡ä»¶è¯´æ˜ï¼š
 	*
-	*  ³õÊ¼»¯usartÒı½Å£¬ÅäÖÃ²¨ÌØÂÊµÈ²ÎÊı
+	*  åˆå§‹åŒ–usartå¼•è„šï¼Œé…ç½®æ³¢ç‰¹ç‡ç­‰å‚æ•°
 	*
 	************************************************************************************************
 ***/
 
 
 #include "usart.h"
+#include "usbd_cdc_if.h"
 
 
-UART_HandleTypeDef huart1;  // UART_HandleTypeDef ½á¹¹Ìå±äÁ¿
+UART_HandleTypeDef huart1;  // UART_HandleTypeDef ç»“æ„ä½“å˜é‡
 
 
 /*************************************************************************************************
-*	º¯ Êı Ãû:	HAL_UART_MspInit
-*	Èë¿Ú²ÎÊı:	huart - UART_HandleTypeDef¶¨ÒåµÄ±äÁ¿£¬¼´±íÊ¾¶¨ÒåµÄ´®¿Ú
-*	·µ »Ø Öµ:ÎŞ
-*	º¯Êı¹¦ÄÜ:	³õÊ¼»¯´®¿ÚÒı½Å
-*	Ëµ    Ã÷:ÎŞ		
+*	å‡½ æ•° å:	HAL_UART_MspInit
+*	å…¥å£å‚æ•°:	huart - UART_HandleTypeDefå®šä¹‰çš„å˜é‡ï¼Œå³è¡¨ç¤ºå®šä¹‰çš„ä¸²å£
+*	è¿” å› å€¼:æ— 
+*	å‡½æ•°åŠŸèƒ½:	åˆå§‹åŒ–ä¸²å£å¼•è„š
+*	è¯´    æ˜:æ— 		
 *************************************************************************************************/
 
 
@@ -40,60 +41,64 @@ void HAL_UART_MspInit(UART_HandleTypeDef* huart)
 	
 	if(huart->Instance==USART1)
 	{
-		__HAL_RCC_USART1_CLK_ENABLE();		// ¿ªÆô USART1 Ê±ÖÓ
+		__HAL_RCC_USART1_CLK_ENABLE();		// å¼€å¯ USART1 æ—¶é’Ÿ
 
-		GPIO_USART1_TX_CLK_ENABLE;				// ¿ªÆô USART1 TX Òı½ÅµÄ GPIO Ê±ÖÓ
-		GPIO_USART1_RX_CLK_ENABLE;				// ¿ªÆô USART1 RX Òı½ÅµÄ GPIO Ê±ÖÓ
+		GPIO_USART1_TX_CLK_ENABLE;				// å¼€å¯ USART1 TX å¼•è„šçš„ GPIO æ—¶é’Ÿ
+		GPIO_USART1_RX_CLK_ENABLE;				// å¼€å¯ USART1 RX å¼•è„šçš„ GPIO æ—¶é’Ÿ
 
-		GPIO_InitStruct.Pin 			= USART1_TX_PIN;					// TXÒı½Å
-		GPIO_InitStruct.Mode 		= GPIO_MODE_AF_PP;				// ¸´ÓÃÍÆÍìÊä³ö
-		GPIO_InitStruct.Pull 		= GPIO_PULLUP;						// ÉÏÀ­
-		GPIO_InitStruct.Speed 		= GPIO_SPEED_FREQ_VERY_HIGH;	// ËÙ¶ÈµÈ¼¶ 100M
-		GPIO_InitStruct.Alternate 	= GPIO_AF7_USART1;				// ¸´ÓÃÎªUSART1
+		GPIO_InitStruct.Pin 			= USART1_TX_PIN;					// TXå¼•è„š
+		GPIO_InitStruct.Mode 		= GPIO_MODE_AF_PP;				// å¤ç”¨æ¨æŒ½è¾“å‡º
+		GPIO_InitStruct.Pull 		= GPIO_PULLUP;						// ä¸Šæ‹‰
+		GPIO_InitStruct.Speed 		= GPIO_SPEED_FREQ_VERY_HIGH;	// é€Ÿåº¦ç­‰çº§ 100M
+		GPIO_InitStruct.Alternate 	= GPIO_AF7_USART1;				// å¤ç”¨ä¸ºUSART1
 		HAL_GPIO_Init(USART1_TX_PORT, &GPIO_InitStruct);
 
-		GPIO_InitStruct.Pin 			= USART1_RX_PIN;					// RXÒı½Å
+		GPIO_InitStruct.Pin 			= USART1_RX_PIN;					// RXå¼•è„š
 		HAL_GPIO_Init(USART1_RX_PORT, &GPIO_InitStruct);		
 	}
 
 }
 
 /*************************************************************************************************
-*	º¯ Êı Ãû:	USART1_Init
-*	Èë¿Ú²ÎÊı:	ÎŞ
-*	·µ »Ø Öµ:ÎŞ
-*	º¯Êı¹¦ÄÜ:	³õÊ¼»¯´®¿ÚÅäÖÃ
-*	Ëµ    Ã÷:ÎŞ		 
+*	å‡½ æ•° å:	USART1_Init
+*	å…¥å£å‚æ•°:	æ— 
+*	è¿” å› å€¼:æ— 
+*	å‡½æ•°åŠŸèƒ½:	åˆå§‹åŒ–ä¸²å£é…ç½®
+*	è¯´    æ˜:æ— 		 
 *************************************************************************************************/
 
 void USART1_Init(void)
 {
 	huart1.Instance 				= USART1;						// USART1
-	huart1.Init.BaudRate 		= USART1_BaudRate;			// ²¨ÌØÂÊ
-	huart1.Init.WordLength 		= UART_WORDLENGTH_8B;		// 8Î»Êı¾İ¿í¶È
-	huart1.Init.StopBits			= UART_STOPBITS_1;			// Í£Ö¹Î»1
-	huart1.Init.Parity 			= UART_PARITY_NONE;			// ÎŞĞ£Ñé
-	huart1.Init.Mode 				= UART_MODE_TX;				// ·¢ËÍÄ£Ê½
-	huart1.Init.HwFlowCtl 		= UART_HWCONTROL_NONE;		// ²»ÆôÓÃÓ²¼şÁ÷¿ØÖÆ
-	huart1.Init.OverSampling	= UART_OVERSAMPLING_16;		// ²ÉÑùÊ±ÖÓÖÜÆÚ16
+	huart1.Init.BaudRate 		= USART1_BaudRate;			// æ³¢ç‰¹ç‡
+	huart1.Init.WordLength 		= UART_WORDLENGTH_8B;		// 8ä½æ•°æ®å®½åº¦
+	huart1.Init.StopBits			= UART_STOPBITS_1;			// åœæ­¢ä½1
+	huart1.Init.Parity 			= UART_PARITY_NONE;			// æ— æ ¡éªŒ
+	huart1.Init.Mode 				= UART_MODE_TX_RX; /* TX+RX for EEID cmd */				// å‘é€æ¨¡å¼
+	huart1.Init.HwFlowCtl 		= UART_HWCONTROL_NONE;		// ä¸å¯ç”¨ç¡¬ä»¶æµæ§åˆ¶
+	huart1.Init.OverSampling	= UART_OVERSAMPLING_16;		// é‡‡æ ·æ—¶é’Ÿå‘¨æœŸ16
 	
-	if (HAL_UART_Init(&huart1) != HAL_OK)	// ³õÊ¼»¯ÅäÖÃ
+	if (HAL_UART_Init(&huart1) != HAL_OK)	// åˆå§‹åŒ–é…ç½®
 	{
 
 	}
 }
 
 /*************************************************************************************************
-*	º¯ Êı Ãû:	fputc
-*	Èë¿Ú²ÎÊı:	ch - ÒªÊä³öµÄ×Ö·û £¬  f - ÎÄ¼şÖ¸Õë£¨ÕâÀïÓÃ²»µ½£©
-*	·µ »Ø Öµ:Õı³£Ê±·µ»Ø×Ö·û£¬³ö´íÊ±·µ»Ø EOF£¨-1£©
-*	º¯Êı¹¦ÄÜ:	ÖØ¶¨Ïò fputc º¯Êı£¬Ä¿µÄÊÇÊ¹ÓÃ printf º¯Êı
-*	Ëµ    Ã÷:ÎŞ		
+*	å‡½ æ•° å:	fputc
+*	å…¥å£å‚æ•°:	ch - è¦è¾“å‡ºçš„å­—ç¬¦ ï¼Œ  f - æ–‡ä»¶æŒ‡é’ˆï¼ˆè¿™é‡Œç”¨ä¸åˆ°ï¼‰
+*	è¿” å› å€¼:æ­£å¸¸æ—¶è¿”å›å­—ç¬¦ï¼Œå‡ºé”™æ—¶è¿”å› EOFï¼ˆ-1ï¼‰
+*	å‡½æ•°åŠŸèƒ½:	é‡å®šå‘ fputc å‡½æ•°ï¼Œç›®çš„æ˜¯ä½¿ç”¨ printf å‡½æ•°
+*	è¯´    æ˜:æ— 		
 *************************************************************************************************/
 
 int fputc(int ch, FILE *f)
 {
-	HAL_UART_Transmit(&huart1, (uint8_t *)&ch, 1, 100);	// ·¢ËÍµ¥×Ö½ÚÊı¾İ
+	/* USB task and the session task both call printf. HAL_UART_Transmit
+	 * on the same USART is not reentrant and was stalling the NOR probe. */
+	(void)f;
+	(void)ch;
+	UsbCdc_PutChar((uint8_t)ch);
 	return (ch);
 }
 

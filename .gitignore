@@ -33,3 +33,20 @@ Thumbs.db
 source_code/MDK-ARM/rebuild_*.txt
 source_code/MDK-ARM/*.uvguix.*
 
+# Build output, captures, and local backups
+__pycache__/
+*.pyc
+burner_host/build/
+burner_host/dist/
+burner_host/.pytest_cache/
+burner_host_src.zip
+source_code/MDK-ARM/swd_cap*
+source_code/MDK-ARM/DebugConfig/
+source_code/MDK-ARM/*.lst
+source_code/**/*.bak*
+source_code/MDK-ARM/*.bak*
+
+# Reference board pack, old publisher binaries, and disassembly dumps
+/R/
+/diagnostics/
+

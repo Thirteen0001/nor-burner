@@ -20,6 +20,7 @@
 
 /*---------------------------------------------- 函数声明 ---------------------------------------*/
 
+extern UART_HandleTypeDef huart1;
 void USART1_Init(void) ;	// USART1初始化函数
 
 #endif //__USART_H

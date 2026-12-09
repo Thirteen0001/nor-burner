@@ -1,0 +1,32 @@
+[
+  {
+    "file": "烧录器主机.pdf",
+    "pages": 1,
+    "images": [
+      "D:\\DeskTop\\Projects\\新版烧录器\\原理图\\_render\\烧录器主机_p1.png"
+    ],
+    "texts": [
+      "D:\\DeskTop\\Projects\\新版烧录器\\原理图\\_render\\烧录器主机_p1.txt"
+    ]
+  },
+  {
+    "file": "烧录扩展板_TSOP48-56.pdf",
+    "pages": 1,
+    "images": [
+      "D:\\DeskTop\\Projects\\新版烧录器\\原理图\\_render\\烧录扩展板_TSOP48-56_p1.png"
+    ],
+    "texts": [
+      "D:\\DeskTop\\Projects\\新版烧录器\\原理图\\_render\\烧录扩展板_TSOP48-56_p1.txt"
+    ]
+  },
+  {
+    "file": "烧录扩展板_FX5U-CPU LFQFP176.pdf",
+    "pages": 1,
+    "images": [
+      "D:\\DeskTop\\Projects\\新版烧录器\\原理图\\_render\\烧录扩展板_FX5U-CPU_LFQFP176_p1.png"
+    ],
+    "texts": [
+      "D:\\DeskTop\\Projects\\新版烧录器\\原理图\\_render\\烧录扩展板_FX5U-CPU_LFQFP176_p1.txt"
+    ]
+  }
+]

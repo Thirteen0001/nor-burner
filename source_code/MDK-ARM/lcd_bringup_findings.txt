@@ -1,0 +1,31 @@
+﻿LCD circuit audit + bring-up (t77u) — Asia/Shanghai 2026-11-05
+
+## Pin table (FK407M2-ZGT6原理图 JPG, SPI 液晶接口 LCD1)
+| Net        | MCU pin | FPC note | Role        |
+|------------|---------|----------|-------------|
+| SPI3_SCK   | PB3     | SPI_SCL  | SPI clock   |
+| SPI3_MOSI  | PB5     | SPI_SDA  | SPI data out|
+| LCD_CS     | PD11    | SPI_CS   | Chip select |
+| LCD_DC     | PD12    | LCD_DC   | Data/Cmd    |
+| LCD_BL     | PD13    | LCD_BL   | Backlight   |
+| 3.3V / GND | —       | power    | Panel power |
+| RST        | (none)  | —        | Soft reset only (0x01 / power-on) |
+
+Matches FanKe lcd_spi_169 driver and /workspace template. Host PDF has no separate LCD nets (LCD FPC is on core). PD14 is NOR D0 on host — correctly NOT used for BL.
+
+## Firmware vs schematic
+No mismatch. Prior memory CS/DC/BL=PD11/12/13 confirmed. SPI3 PB3/PB5 confirmed.
+
+## Bring-up
+- Linked lcd_spi_169.c + lcd_fonts.c + lcd_image.c + stm32f4xx_hal_spi.c into Keil project
+- main(): SPI_LCD_Init + blue LIT splash, then cycles Direction_V/H/V_Flip/H_Flip labeled 0/90/180/270 (~1.2s each), settles on Direction_V with edge markers 0/90/180/270 + LIT
+- Build AC5: 0 Error(s). Hex ~103715 B @ 2026-11-05 11:36 Asia/Shanghai
+- Flash OpenOCD stlink+stm32f4x: Verified OK
+
+## What user should see
+1. Backlight on, blue screen with white "LIT"
+2. Then four black screens with yellow numbers 0, 90, 180, 270 (each ~1.2s) — reply which number looks upright with preferred mounting
+3. Settles on blue LIT with edge markers; FreeRTOS heartbeat PC13 + STATE LED continue
+
+## EEPROM / programming path
+LCD uses PD11/12/13 + PB3/PB5 only — does not touch I2C1 PB8/PB9 or NOR data bus PD14. Session/EEPROM path unchanged in source.

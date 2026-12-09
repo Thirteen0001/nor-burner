@@ -1,11 +1,24 @@
 #include "main.h"
 #include "led.h"
 #include "usart.h"
+#include "lcd_spi_169.h"
+#include "flash_bus.h"
 #include "app_tasks.h"
+#include "usb_device.h"
 #include "FreeRTOS.h"
 #include "task.h"
 
 void SystemClock_Config(void);
+
+static void LCD_BootInit(void)
+{
+	SPI_LCD_Init();
+	/* Landscape 280x240; Direction_H_Flip (MADCTL 0xA0) = H+180°. */
+	LCD_SetDirection(Direction_H_Flip);
+	LCD_SetBackColor(LCD_BLACK);
+	LCD_SetColor(LCD_WHITE);
+	LCD_Clear();
+}
 
 int main(void)
 {
@@ -13,6 +26,18 @@ int main(void)
 	SystemClock_Config();
 	LED_Init();
 	USART1_Init();
+
+	/* Match original R order: hold Flash RESET low and CEs high before LCD init. */
+	FlashBus_InitSafePins();
+
+	/* USB OTG FS + CDC VCP (PA11/PA12). Same PHY/clock as R demo. */
+	MX_USB_DEVICE_Init();
+
+	LCD_BootInit();
+
+	/* Same as R: InitFsmc + ResetTarget after LCD, before tasks. */
+	FlashBus_InitFsmc();
+	FlashBus_ResetTarget();
 
 	/* Start FreeRTOS tasks (does not return on success). */
 	AppTasks_Start();
@@ -37,7 +62,7 @@ void SystemClock_Config(void)
 	RCC_OscInitStruct.PLL.PLLM = 8;
 	RCC_OscInitStruct.PLL.PLLN = 336;
 	RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
-	RCC_OscInitStruct.PLL.PLLQ = 4;
+	RCC_OscInitStruct.PLL.PLLQ = 7;
 	if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK) {
 		Error_Handler();
 	}
@@ -60,3 +85,4 @@ void Error_Handler(void)
 	while (1) {
 	}
 }
+
